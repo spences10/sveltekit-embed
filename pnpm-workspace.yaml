@@ -3,19 +3,24 @@ packages:
   - 'packages/*'
 
 minimumReleaseAge: 2880
+# The TS7 packager and its dependencies reach 48 hours on 24 Dec 2026 at 02:12 UTC.
+minimumReleaseAgeExclude:
+  - '@sveltejs/package@4.0.1'
+  - '@sveltejs/ts-content-mapper@0.2.2'
+  - 'svelte2tsx@0.7.68'
 
 catalog:
   '@playwright/test': 1.66.1
   '@sveltejs/adapter-cloudflare': ^8.0.0
   '@sveltejs/kit': ^3.0.0
+  '@sveltejs/ts-content-mapper': ^0.2.2
   '@sveltejs/vite-plugin-svelte': ^7.3.0
-  '@typescript/native': npm:typescript@^7.0.2
   '@vitest/browser-playwright': 5.1.2
   '@vitest/coverage-v8': 5.1.2
   playwright: 1.66.1
-  svelte: ^5.57.1
-  svelte-check: ^4.7.6
-  typescript: ^6.0.3
+  svelte: ^5.62.0
+  svelte-check: ^4.8.1
+  typescript: ^7.1.2
   vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
   vite-plus: 1.10.0
   vitest: 5.1.2
@@ -31,8 +36,3 @@ allowBuilds:
 overrides:
   vite@*: 'catalog:'
   vitest@*: 'catalog:'
-
-peerDependencyRules:
-  allowedVersions:
-    # Vite+ core exposes Vite 8 APIs but uses Vite+'s package version.
-    vite: '8.4.2000'
