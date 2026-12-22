@@ -38,7 +38,7 @@
 	}
 </script>
 
-<div class="not-prose example" class:live={children}>
+<div class={['not-prose example', children && 'live']}>
 	{#if children}
 		<div class="stage" {@attach embed_loading}>
 			{@render children()}

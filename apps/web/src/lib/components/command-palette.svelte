@@ -286,7 +286,7 @@
 						</div>
 					{/if}
 					{#each section.items as item (item.id)}
-						{@const selected = item === active_item}
+						{const selected = $derived(item === active_item)}
 						<svelte:element
 							this={item.href ? 'a' : 'button'}
 							id={option_id(item)}

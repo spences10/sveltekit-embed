@@ -116,7 +116,7 @@
 	</div>
 
 	{#each categories as category (category.id)}
-		{@const entries = components_in(category.id)}
+		{const entries = $derived(components_in(category.id))}
 		<div
 			id={category.id}
 			class="mt-10 grid gap-x-12 gap-y-3 border-t-[1.5px] border-base-content pt-4 lg:grid-cols-[14rem_minmax(0,1fr)]"

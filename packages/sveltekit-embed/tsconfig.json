@@ -1,5 +1,6 @@
 {
 	"extends": "$app/tsconfig",
+	"files": ["./tools/svelte-imports.d.ts"],
 	"compilerOptions": {
 		"allowJs": true,
 		"checkJs": true,
