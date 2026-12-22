@@ -1,6 +1,0 @@
-{
-	// TypeScript 7.1 needs the mapper to check Svelte files. Kept out of
-	// tsconfig.json because `vp check` rejects `contentMappers`.
-	"extends": "./tsconfig.json",
-	"contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }]
-}
