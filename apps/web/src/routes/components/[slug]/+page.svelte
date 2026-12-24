@@ -47,8 +47,9 @@
 			>
 				<code
 					class="overflow-x-auto font-mono text-sm whitespace-nowrap"
-					>{import_line}</code
 				>
+					{import_line}
+				</code>
 				<CopyButton text={import_line} label="Copy import" />
 			</div>
 		</header>
@@ -76,9 +77,9 @@
 					/>
 					<span>
 						<span class="block text-sm text-muted">Previous</span>
-						<span class="font-display text-xl font-semibold"
-							>{data.previous.name}</span
-						>
+						<span class="font-display text-xl font-semibold">
+							{data.previous.name}
+						</span>
 					</span>
 				</a>
 			{/if}
@@ -89,9 +90,9 @@
 				>
 					<span>
 						<span class="block text-sm text-muted">Next</span>
-						<span class="font-display text-xl font-semibold"
-							>{data.next.name}</span
-						>
+						<span class="font-display text-xl font-semibold">
+							{data.next.name}
+						</span>
 					</span>
 					<ArrowRightIcon
 						class="size-5 text-muted"
@@ -109,8 +110,10 @@
 					component.name,
 				)}.md"
 				target="_blank"
-				rel="noopener noreferrer">Edit it on GitHub</a
-			>.
+				rel="noopener noreferrer"
+			>
+				Edit it on GitHub
+			</a>.
 		</p>
 	</div>
 </article>

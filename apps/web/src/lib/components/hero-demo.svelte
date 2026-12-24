@@ -62,14 +62,16 @@
 
 	<label class="twinkleplop line">
 		<span class="sr-only">{demo.prop} for the {demo.name} embed</span>
-		<span aria-hidden="true"
-			><span class="punctuation">&lt;</span><span class="tag_name"
-				>{demo.name}</span
-			>
+		<span aria-hidden="true">
+			<span class="punctuation">&lt;</span><span class="tag_name">
+				{demo.name}
+			</span>
 			<span class="attr_name">{demo.prop}</span><span
-				class="punctuation">=</span
-			><span class="string">"</span></span
-		><input
+				class="punctuation"
+			>
+				=
+			</span><span class="string">"</span>
+		</span><input
 			bind:value
 			class="string"
 			type="text"
@@ -79,10 +81,10 @@
 			autocapitalize="off"
 			spellcheck="false"
 			oninput={handle_input}
-		/><span aria-hidden="true"
-			><span class="string">"</span>
-			<span class="punctuation">/&gt;</span></span
-		>
+		/><span aria-hidden="true">
+			<span class="string">"</span>
+			<span class="punctuation">/&gt;</span>
+		</span>
 	</label>
 
 	<div class="stage" {@attach embed_loading}>
@@ -103,9 +105,9 @@
 		class="border-t-[1.5px] border-base-content px-4 py-2 text-sm text-muted"
 	>
 		Edit the ID, the embed follows.
-		<a class="link text-base-content" href={href_of(demo.name)}
-			>All {demo.name} props</a
-		>
+		<a class="link text-base-content" href={href_of(demo.name)}>
+			All {demo.name} props
+		</a>
 	</p>
 </div>
 

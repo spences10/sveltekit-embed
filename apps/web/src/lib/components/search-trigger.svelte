@@ -20,6 +20,7 @@
 	<span class="hidden flex-1 sm:inline">Search components</span>
 	<kbd
 		class="hidden rounded border border-base-300 bg-base-100 px-1.5 py-0.5 font-mono text-xs leading-none sm:inline"
-		>{modifier} K</kbd
 	>
+		{modifier} K
+	</kbd>
 </button>
