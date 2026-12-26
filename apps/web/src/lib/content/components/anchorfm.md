@@ -10,8 +10,8 @@
 />
 ```
 
-Open the episode on Anchor, choose **Embed** and copy the part of the
-`src` after `anchor.fm/`.
+Open the episode on Anchor, choose <strong>Embed</strong> and copy the
+part of the `src` after `anchor.fm/`.
 
 ## A taller player
 

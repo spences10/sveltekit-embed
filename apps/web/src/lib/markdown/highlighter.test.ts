@@ -1,7 +1,7 @@
 import { compile as compile_markdown } from 'mdsvex';
 import { compile } from 'svelte/compiler';
 import { describe, expect, it } from 'vite-plus/test';
-import mdsvex_config from '../../../mdsvex.config.js';
+import { transform_code_blocks } from '../../../mdsvex.config.js';
 import { highlight_code } from './highlighter.js';
 
 describe('highlight_code', () => {
@@ -98,24 +98,23 @@ describe('highlight_code', () => {
 });
 
 describe('mdsvex pipeline', () => {
-	async function preprocess(source: string) {
-		const result = await compile_markdown(source, {
-			...mdsvex_config,
+	function preprocess(source: string) {
+		return compile_markdown(transform_code_blocks(source), {
+			highlight: false,
 			filename: 'page.md',
-		});
-		return result!.code;
+		}).code;
 	}
 
-	it('imports CodeBlock into a file with no script', async () => {
-		const code = await preprocess('```bash\npnpm add thing\n```');
+	it('imports CodeBlock into a file with no script', () => {
+		const code = preprocess('```bash\npnpm add thing\n```');
 
 		expect(code).toContain(
 			"import CodeBlock from '#lib/components/code-block.svelte';",
 		);
 	});
 
-	it('reuses the script a file already has', async () => {
-		const code = await preprocess(
+	it('reuses the script a file already has', () => {
+		const code = preprocess(
 			[
 				'<script>',
 				"\timport { YouTube } from 'sveltekit-embed';",
@@ -133,11 +132,21 @@ describe('mdsvex pipeline', () => {
 		// The live markup has to survive as real Svelte, braces and all
 		const { warnings } = compile(code, { filename: 'page.svelte' });
 		expect(warnings).toEqual([]);
-		expect(code).toContain('skip_to={{ m: 1 }} />\n</CodeBlock>');
+		expect(code).toContain('skip_to={{ m: 1 }} /></CodeBlock>');
 	});
 
-	it('leaves files without code alone', async () => {
-		const code = await preprocess('Just a paragraph.');
+	it('ignores a script shown inside a fence', () => {
+		const code = preprocess(
+			'```svelte\n<script>\n\tlet a = 1;\n</script>\n```',
+		);
+
+		expect(code).toContain(
+			"import CodeBlock from '#lib/components/code-block.svelte';",
+		);
+	});
+
+	it('leaves files without code alone', () => {
+		const code = preprocess('Just a paragraph.');
 
 		expect(code).not.toContain('CodeBlock');
 	});

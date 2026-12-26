@@ -69,7 +69,7 @@ const title_attribute = /(^|\s)title="([^"]*)"/;
  *
  * A `live` fence is rendered as well as highlighted, so an example
  * and its output can't drift apart. Emits a CodeBlock, the import is
- * added by the remark plugin in mdsvex.config.js.
+ * added by code_blocks() in mdsvex.config.js.
  */
 export function highlight_code(
 	code: string,

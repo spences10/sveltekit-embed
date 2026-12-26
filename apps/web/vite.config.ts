@@ -4,15 +4,16 @@ import tailwindcss from '@tailwindcss/vite';
 import { mdsvex } from 'mdsvex';
 import { defineConfig } from 'vite-plus';
 import { playwright } from 'vite-plus/test/browser-playwright';
-import mdsvex_config from './mdsvex.config.js';
+import mdsvex_config, { code_blocks } from './mdsvex.config.js';
 
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
+		code_blocks(),
+		mdsvex(mdsvex_config),
 		sveltekit({
 			adapter: adapter(),
 			extensions: ['.svelte', '.md'],
-			preprocess: [mdsvex(mdsvex_config)],
 		}),
 	],
 	test: {

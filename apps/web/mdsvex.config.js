@@ -1,62 +1,59 @@
 // @ts-nocheck
-import { defineMDSveXConfig } from 'mdsvex';
-import autolinkHeadings from 'rehype-autolink-headings';
-import rehypeExternalLinks from 'rehype-external-links';
-import slugPlugin from 'rehype-slug';
 import { highlight_code } from './src/lib/markdown/highlighter.ts';
 
-export default defineMDSveXConfig({
+/** @type {import('mdsvex').MdsvexOptions} */
+export default {
 	extensions: ['.md'],
-	smartypants: true,
-	highlight: {
-		highlighter: highlight_code,
-	},
-	remarkPlugins: [code_block_import],
-	rehypePlugins: [
-		slugPlugin,
-		[autolinkHeadings, { behavior: 'wrap' }],
-		[
-			rehypeExternalLinks,
-			{ target: '_blank', rel: 'noopener noreferrer' },
-		],
-	],
-});
+	smart_punctuation: true,
+	heading_ids: true,
+	// Fences are turned into CodeBlock by code_blocks() before mdsvex
+	highlight: false,
+	// Heading anchors and external link attributes
+	components: '/src/lib/markdown/elements.ts',
+};
 
-function find(node, type, test = () => true) {
-	if (node.type === type && test(node)) return node;
-	for (const child of node.children ?? []) {
-		const found = find(child, type, test);
-		if (found) return found;
-	}
-}
+const fence = /^(```+)([^\s`]*)([^\n`]*)\n([\s\S]*?)\n?^\1[ \t]*$/gm;
+const instance_script = /^<script(?![^>]*\bmodule\b)[^>]*>/m;
+const code_block_import =
+	"import CodeBlock from '#lib/components/code-block.svelte';";
 
 /**
- * The highlighter emits <CodeBlock>, import it into any file with
- * fenced code, reusing the instance script if the file has one
+ * mdsvex's own highlighter can only return HTML, so replace fences
+ * with CodeBlock, which can render a `live` example, first
  */
-function code_block_import() {
-	const code_block_import =
-		"import CodeBlock from '#lib/components/code-block.svelte';";
-	const instance_script =
-		/^\s*<script(?![^>]*\bcontext=)(?![^>]*\bmodule\b)[^>]*>/;
+export function transform_code_blocks(source) {
+	let found = false;
+	const code = source.replace(
+		fence,
+		(_, _ticks, language, meta, body) => {
+			found = true;
+			return highlight_code(body, language, meta.trim());
+		},
+	);
+	if (!found) return source;
 
-	return function transformer(tree) {
-		if (!find(tree, 'code')) return;
-
-		const script = find(tree, 'html', (node) =>
-			instance_script.test(node.value),
-		);
-
-		if (script) {
-			script.value = script.value.replace(
+	// Reuse the instance script if the file has one, scripts shown
+	// inside fences don't count
+	return instance_script.test(source.replace(fence, ''))
+		? code.replace(
 				instance_script,
 				(tag) => `${tag}\n\t${code_block_import}`,
-			);
-		} else {
-			tree.children.unshift({
-				type: 'html',
-				value: `<script>\n\t${code_block_import}\n</script>`,
-			});
-		}
+			)
+		: `<script>\n\t${code_block_import}\n</script>\n\n${code}`;
+}
+
+/** @returns {import('vite').Plugin} */
+export function code_blocks() {
+	return {
+		name: 'code-blocks',
+		enforce: 'pre',
+		// mdsvex transforms in the `pre` order, list this before it
+		transform: {
+			order: 'pre',
+			handler(source, id) {
+				if (!id.endsWith('.md') || !source.includes('```')) return;
+				return { code: transform_code_blocks(source), map: null };
+			},
+		},
 	};
 }
