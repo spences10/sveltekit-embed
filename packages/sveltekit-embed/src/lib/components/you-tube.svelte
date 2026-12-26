@@ -65,7 +65,9 @@
 		title={`youTube-${list_id.length > 0 ? list_id : youtube_id}`}
 		{loading}
 		{src}
-		allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+		allow={
+			'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
+		}
 		allowfullscreen
 		style={`
       position: absolute;

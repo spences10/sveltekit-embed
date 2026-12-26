@@ -67,9 +67,11 @@
 					]}
 					aria-label="Line numbers"
 					aria-pressed={code.line_numbers}
-					title={code.line_numbers
-						? 'Hide line numbers'
-						: 'Show line numbers'}
+					title={
+						code.line_numbers
+							? 'Hide line numbers'
+							: 'Show line numbers'
+					}
 					onclick={toggle_line_numbers}
 				>
 					<ListOrderedIcon class="size-4" aria-hidden="true" />

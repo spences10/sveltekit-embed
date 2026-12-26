@@ -49,10 +49,10 @@
 			Embed media in<br />your Svelte apps.
 		</h1>
 		<p class="mt-6 max-w-136 text-xl text-muted">
-			A collection of {components.length} embed components I use on a regular
-			basis, packaged up for use: videos, podcasts, social posts and code.
-			They work in Svelte files and in Markdown with mdsvex, which is how
-			this site is written.
+			A collection of {components.length} embed components I use on a
+			regular basis, packaged up for use: videos, podcasts, social
+			posts and code. They work in Svelte files and in Markdown with
+			mdsvex, which is how this site is written.
 		</p>
 		<div class="mt-8 flex flex-wrap gap-3">
 			<button

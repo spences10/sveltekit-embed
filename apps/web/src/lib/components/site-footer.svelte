@@ -57,7 +57,8 @@
 				target="_blank"
 				rel="noopener noreferrer"
 				onclick={() =>
-					Fathom.trackEvent(`spences10 GitHub link click`)}
+					Fathom.trackEvent(`spences10 GitHub link click`)
+				}
 			>
 				<GitHub size={18} />
 			</a>

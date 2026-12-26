@@ -35,6 +35,7 @@
 							</span>
 						{/if}
 						<p class="mt-1 min-w-48 text-sm text-muted">
+							<!-- prettier-ignore -->
 							{#each segments(prop.description) as segment, index (index)}
 								{#if index % 2}<code
 										class="rounded bg-base-200 px-1 py-0.5 font-mono text-[0.8125rem] text-base-content"

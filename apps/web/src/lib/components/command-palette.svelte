@@ -249,9 +249,9 @@
 				aria-expanded="true"
 				aria-controls="palette-results"
 				aria-autocomplete="list"
-				aria-activedescendant={active_item
-					? option_id(active_item)
-					: undefined}
+				aria-activedescendant={
+					active_item ? option_id(active_item) : undefined
+				}
 				autocomplete="off"
 				autocapitalize="off"
 				spellcheck="false"
