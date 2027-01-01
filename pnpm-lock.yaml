@@ -257,13 +257,13 @@ importers:
     devDependencies:
       '@fontsource-variable/atkinson-hyperlegible-next':
         specifier: ^6.0.0
-        version: 6.0.0
+        version: 6.0.1
       '@fontsource-variable/bricolage-grotesque':
         specifier: ^6.0.0
-        version: 6.0.2
+        version: 6.0.3
       '@fontsource-variable/jetbrains-mono':
         specifier: ^6.0.0
-        version: 6.0.1
+        version: 6.0.2
       '@fontsource/atkinson-hyperlegible-next':
         specifier: ^5.3.0
         version: 5.3.1
@@ -1015,14 +1015,14 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource-variable/atkinson-hyperlegible-next@6.0.0':
-    resolution: {integrity: sha512-M9xWukv2Kd9AdsxTAsU7DlKJxhOz2qFlGgrinkBxEWAD/IO0YUWUo3rHmQfWO+YWwPiNgd3YN9NsVs6/+NvN4w==}
+  '@fontsource-variable/atkinson-hyperlegible-next@6.0.1':
+    resolution: {integrity: sha512-otWIsmqLws0zFW/rWBAbwx4O12u3w+Q9qqY8O63YOGrmVGxJ02bdqBLsbxsI4L6jZdq8tbd+9XwxB56tr8/QaA==}
 
-  '@fontsource-variable/bricolage-grotesque@6.0.2':
-    resolution: {integrity: sha512-anH/jB2zlIkEzkBE07wU9T3EwfdQudh3GYjXM2DByU2auQXc/zYytE9rl4rl8hiA/tp060EgmiDY1SodbKJQDg==}
+  '@fontsource-variable/bricolage-grotesque@6.0.3':
+    resolution: {integrity: sha512-vaPBb1TRsju5c9G6yrDN/ALR3qn3TTZYCl7SqBS0Z8kxi4Fok8N8UQWs6kPwExitAiYR+T6Mjz7RzxmQ2nUntg==}
 
-  '@fontsource-variable/jetbrains-mono@6.0.1':
-    resolution: {integrity: sha512-pEUszzkFWBr/FrxImOcZTdfCiTFD1iZZzgQUfz78UpTJdCBpvJvixxseHjzBzlwPRW31JtKlJ8xT7jCurnUqOg==}
+  '@fontsource-variable/jetbrains-mono@6.0.2':
+    resolution: {integrity: sha512-ZtMKYw/1Ls+hGmccjoLraPvM+sYCSMZx5A57ULC6aQJ+ppp1QWZGbas/7rz6a9FOJb6f/FvQBf3rKf/N90eWxw==}
 
   '@fontsource/atkinson-hyperlegible-next@5.3.1':
     resolution: {integrity: sha512-1rns40sm/+KEdu4BfW71d5UTU/+VzuilnIyPSs/kWNl0hzJs43MPhzD9FlUopzNWK+zLOILcYFauymy8tLJN/A==}
@@ -3684,11 +3684,11 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource-variable/atkinson-hyperlegible-next@6.0.0': {}
+  '@fontsource-variable/atkinson-hyperlegible-next@6.0.1': {}
 
-  '@fontsource-variable/bricolage-grotesque@6.0.2': {}
+  '@fontsource-variable/bricolage-grotesque@6.0.3': {}
 
-  '@fontsource-variable/jetbrains-mono@6.0.1': {}
+  '@fontsource-variable/jetbrains-mono@6.0.2': {}
 
   '@fontsource/atkinson-hyperlegible-next@5.3.1': {}
 
