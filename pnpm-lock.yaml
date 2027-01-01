@@ -265,14 +265,14 @@ importers:
         specifier: ^6.0.0
         version: 6.0.1
       '@fontsource/atkinson-hyperlegible-next':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.1
       '@fontsource/bricolage-grotesque':
-        specifier: ^5.3.0
-        version: 5.3.2
+        specifier: ^6.0.0
+        version: 6.0.3
       '@fontsource/jetbrains-mono':
-        specifier: ^5.3.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.2
       '@lucide/svelte':
         specifier: ^1.54.0
         version: 1.96.0(svelte@5.63.1)
@@ -1024,14 +1024,14 @@ packages:
   '@fontsource-variable/jetbrains-mono@6.0.1':
     resolution: {integrity: sha512-pEUszzkFWBr/FrxImOcZTdfCiTFD1iZZzgQUfz78UpTJdCBpvJvixxseHjzBzlwPRW31JtKlJ8xT7jCurnUqOg==}
 
-  '@fontsource/atkinson-hyperlegible-next@5.3.1':
-    resolution: {integrity: sha512-1rns40sm/+KEdu4BfW71d5UTU/+VzuilnIyPSs/kWNl0hzJs43MPhzD9FlUopzNWK+zLOILcYFauymy8tLJN/A==}
+  '@fontsource/atkinson-hyperlegible-next@6.0.1':
+    resolution: {integrity: sha512-d0mRgKE/qoKvXeOx0dDcIh6Le/oOizkNDFQWuqcz3UvhQyTJLJ78YaB6ZmgnvUKAkCGA7iF/2faf0gJrJFowNg==}
 
-  '@fontsource/bricolage-grotesque@5.3.2':
-    resolution: {integrity: sha512-ia4eZsujU4HLVZ757OHCnggKmPxS2w1HBOqhen3EmSD32nzj7Wowteexg3yH4WJboK2pJhjDq8YXwVma5ao4iQ==}
+  '@fontsource/bricolage-grotesque@6.0.3':
+    resolution: {integrity: sha512-pd6IfIV7ExtQM+mgJzZRIR1WVBPLraNyxhuzbCoQ4JIHo4FO9q4aVRaEQKzM/pU3aIUWm9vfmr/p4QpUNpq8Hw==}
 
-  '@fontsource/jetbrains-mono@5.3.1':
-    resolution: {integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==}
+  '@fontsource/jetbrains-mono@6.0.2':
+    resolution: {integrity: sha512-aXZcShfPkEzCVVQ5qytl3U+IpYH70vXWp7Cw9BNW3fjpUG+6euNo+kmub1sE/wBV6iNXe07/1HbqFSXIzJYu2Q==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -3690,11 +3690,11 @@ snapshots:
 
   '@fontsource-variable/jetbrains-mono@6.0.1': {}
 
-  '@fontsource/atkinson-hyperlegible-next@5.3.1': {}
+  '@fontsource/atkinson-hyperlegible-next@6.0.1': {}
 
-  '@fontsource/bricolage-grotesque@5.3.2': {}
+  '@fontsource/bricolage-grotesque@6.0.3': {}
 
-  '@fontsource/jetbrains-mono@5.3.1': {}
+  '@fontsource/jetbrains-mono@6.0.2': {}
 
   '@img/colour@1.1.0': {}
 
