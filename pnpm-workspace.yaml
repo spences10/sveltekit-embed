@@ -3,11 +3,6 @@ packages:
   - 'packages/*'
 
 minimumReleaseAge: 2880
-# The TS7 packager and its dependencies reach 48 hours on 24 Dec 2026 at 02:12 UTC.
-minimumReleaseAgeExclude:
-  - '@sveltejs/package@4.0.1'
-  - '@sveltejs/ts-content-mapper@0.2.2'
-  - 'svelte2tsx@0.7.68'
 
 catalog:
   '@playwright/test': 1.66.1
